@@ -12,6 +12,8 @@ the skills, knowledge, tools and agent designs to understand and act on geospati
 Compute-heavy workloads run on NVIDIA GPUs, so Geospatial Agents answer with low latency
 and work at scale.
 
+## Explore the documentation
+
 <p>
   <a href="https://nvidia.github.io/GeoNeMo/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/_static/buttons/documentation-dark.svg"><img src="docs/_static/buttons/documentation.svg" height="30" alt="Documentation"></picture></a>
   <a href="https://nvidia.github.io/GeoNeMo/get-started/index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/_static/buttons/get-started-dark.svg"><img src="docs/_static/buttons/get-started.svg" height="30" alt="Get started"></picture></a>
@@ -19,6 +21,11 @@ and work at scale.
   <a href="https://nvidia.github.io/GeoNeMo/architecture/index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/_static/buttons/architecture-dark.svg"><img src="docs/_static/buttons/architecture.svg" height="30" alt="Architecture"></picture></a>
   <a href="https://nvidia.github.io/GeoNeMo/roadmap.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/_static/buttons/roadmap-dark.svg"><img src="docs/_static/buttons/roadmap.svg" height="30" alt="Roadmap"></picture></a>
 </p>
+
+## See it in the Agent Console
+
+The Agent Console is the reference application for working with Geospatial Agents: launch
+and observe agents, and browse the knowledge and reports they produce.
 
 <p align="center">
   <a href="https://nvidia.github.io/GeoNeMo/use/gkb.html"><img src="docs/_static/screenshots/console-gkb-map.png" width="100%" alt="The Agent Console's GKB map: the footprints of findings over the San Francisco Bay Area, colored by the agent that produced them"></a>
