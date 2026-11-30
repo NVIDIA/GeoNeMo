@@ -21,14 +21,16 @@ and work at scale.
 </p>
 
 <p align="center">
-  <a href="https://nvidia.github.io/GeoNeMo/use/gkb.html"><img src="docs/_static/screenshots/console-gkb-map.png" width="49%" alt="The Agent Console's GKB map: the footprints of findings over the San Francisco Bay Area, colored by the agent that produced them"></a>
-  <a href="https://nvidia.github.io/GeoNeMo/architecture/orchestration.html"><img src="docs/_static/screenshots/console-agent-definitions.png" width="49%" alt="The Agent Console's agent definitions page, listing the vessel observer, fusion analyst and report generator definitions with their skills and tools"></a>
+  <a href="https://nvidia.github.io/GeoNeMo/use/gkb.html"><img src="docs/_static/screenshots/console-gkb-map.png" width="100%" alt="The Agent Console's GKB map: the footprints of findings over the San Francisco Bay Area, colored by the agent that produced them"></a>
 </p>
 
+Agents share what they find in the Geospatial Knowledge Base (GKB). Above, the Agent Console
+maps findings over the San Francisco Bay Area, colored by the agent that produced them
+(sample data). Each agent starts from a definition, below: its instructions, skills and
+tools, ready to specialize and launch.
+
 <p align="center">
-  <sub>Left: findings in the Geospatial Knowledge Base
-  over the San Francisco Bay Area, colored by the agent that produced them (sample data).
-  Right: the agent definitions that ship with the Toolkit, ready to launch.</sub>
+  <a href="https://nvidia.github.io/GeoNeMo/architecture/orchestration.html"><img src="docs/_static/screenshots/console-agent-definitions.png" width="100%" alt="The Agent Console's agent definitions page, listing the vessel observer, fusion analyst and report generator definitions with their skills and tools"></a>
 </p>
 
 ## What your agent gets
@@ -48,11 +50,20 @@ API.
 
 > This chip shows a ship. Which chips of these scenes look most like it? Record the answer as a finding.
 
-| The data | What happens |
-|:---:|---|
-| <a href="https://nvidia.github.io/GeoNeMo/get-started/similar-chips.html"><img src="docs/_static/screenshots/similar-chips-port.jpg" width="340" alt="The harbor of Los Angeles and Long Beach on 4 October 2026, with the reference chip outlined in yellow"></a> | **1. Raw imagery.** A Sentinel-2 image: large data showing a port and many ships. One reference chip, outlined in yellow, shows a ship. |
-| <a href="https://nvidia.github.io/GeoNeMo/get-started/similar-chips.html"><img src="docs/_static/screenshots/similar-chips-port-matches.jpg" width="340" alt="The same scene with the reference chip outlined in yellow and the similar chips outlined in blue"></a> | **2. Search.** Geospatial Agents use the GeoNeMo MCP to search generated embeddings and find similar ships over multiple days. The similar chips are outlined in blue, on the scene of the first day. |
-| <a href="https://nvidia.github.io/GeoNeMo/get-started/similar-chips.html"><img src="docs/_static/screenshots/similar-chips-matches.png" width="340" alt="The reference chip and the fourteen chips most similar to it, each showing one or more ships"></a> | **3. Answer.** The reference chip and the 14 most similar chips. Every one shows a ship. |
+<table>
+  <tr>
+    <td width="60%" align="center"><a href="https://nvidia.github.io/GeoNeMo/get-started/similar-chips.html"><img src="docs/_static/screenshots/similar-chips-port.jpg" width="480" alt="The harbor of Los Angeles and Long Beach on 4 October 2026, with the reference chip outlined in yellow"></a></td>
+    <td><b>Raw imagery.</b> A Sentinel-2 image: large data showing a port and many ships. One reference chip, outlined in yellow, shows a ship.</td>
+  </tr>
+  <tr>
+    <td width="60%" align="center"><a href="https://nvidia.github.io/GeoNeMo/get-started/similar-chips.html"><img src="docs/_static/screenshots/similar-chips-port-matches.jpg" width="480" alt="The same scene with the reference chip outlined in yellow and the similar chips outlined in blue"></a></td>
+    <td><b>Search.</b> Geospatial Agents use the GeoNeMo MCP to search generated embeddings and find similar ships over multiple days. The similar chips are outlined in blue, on the scene of the first day.</td>
+  </tr>
+  <tr>
+    <td width="60%" align="center"><a href="https://nvidia.github.io/GeoNeMo/get-started/similar-chips.html"><img src="docs/_static/screenshots/similar-chips-matches.png" width="480" alt="The reference chip and the fourteen chips most similar to it, each showing one or more ships"></a></td>
+    <td><b>Answer.</b> The reference chip and the 14 most similar chips. Every one shows a ship.</td>
+  </tr>
+</table>
 
 The agent records the answer as a finding in the GKB, with the chips as evidence. This is
 the tutorial, [Find ships off a port](https://nvidia.github.io/GeoNeMo/get-started/similar-chips.html), and it runs
