@@ -13,11 +13,11 @@ Compute-heavy workloads run on NVIDIA GPUs, so Geospatial Agents answer with low
 and work at scale.
 
 <p>
-  <a href="https://nvidia.github.io/GeoNeMo/"><img src="docs/_static/buttons/documentation.svg" height="36" alt="Documentation"></a>
-  <a href="https://nvidia.github.io/GeoNeMo/get-started/index.html"><img src="docs/_static/buttons/get-started.svg" height="36" alt="Get started"></a>
-  <a href="https://nvidia.github.io/GeoNeMo/get-started/similar-chips.html"><img src="docs/_static/buttons/tutorial.svg" height="36" alt="Tutorial"></a>
-  <a href="https://nvidia.github.io/GeoNeMo/architecture/index.html"><img src="docs/_static/buttons/architecture.svg" height="36" alt="Architecture"></a>
-  <a href="https://nvidia.github.io/GeoNeMo/roadmap.html"><img src="docs/_static/buttons/roadmap.svg" height="36" alt="Roadmap"></a>
+  <a href="https://nvidia.github.io/GeoNeMo/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/_static/buttons/documentation-dark.svg"><img src="docs/_static/buttons/documentation.svg" height="30" alt="Documentation"></picture></a>
+  <a href="https://nvidia.github.io/GeoNeMo/get-started/index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/_static/buttons/get-started-dark.svg"><img src="docs/_static/buttons/get-started.svg" height="30" alt="Get started"></picture></a>
+  <a href="https://nvidia.github.io/GeoNeMo/get-started/similar-chips.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/_static/buttons/tutorial-dark.svg"><img src="docs/_static/buttons/tutorial.svg" height="30" alt="Tutorial"></picture></a>
+  <a href="https://nvidia.github.io/GeoNeMo/architecture/index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/_static/buttons/architecture-dark.svg"><img src="docs/_static/buttons/architecture.svg" height="30" alt="Architecture"></picture></a>
+  <a href="https://nvidia.github.io/GeoNeMo/roadmap.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/_static/buttons/roadmap-dark.svg"><img src="docs/_static/buttons/roadmap.svg" height="30" alt="Roadmap"></picture></a>
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@ and work at scale.
 </p>
 
 <p align="center">
-  <sub>The Agent Console, the reference application. Left: findings in the Geospatial Knowledge Base
+  <sub>Left: findings in the Geospatial Knowledge Base
   over the San Francisco Bay Area, colored by the agent that produced them (sample data).
   Right: the agent definitions that ship with the Toolkit, ready to launch.</sub>
 </p>
@@ -48,10 +48,11 @@ API.
 
 > This chip shows a ship. Which chips of these scenes look most like it? Record the answer as a finding.
 
-| 1. Raw imagery | 2. Retrieval over embeddings |
-|:---:|:---:|
-| <a href="https://nvidia.github.io/GeoNeMo/get-started/similar-chips.html"><img src="docs/_static/screenshots/similar-chips-port.jpg" width="280" alt="The harbor of Los Angeles and Long Beach on 4 October 2026, with one example chip outlined"></a> | <a href="https://nvidia.github.io/GeoNeMo/get-started/similar-chips.html"><img src="docs/_static/screenshots/similar-chips-matches.png" width="386" alt="The example chip and the fourteen chips most similar to it, each showing ships on other days"></a> |
-| Five days of public Sentinel-2 scenes of the ports of Los Angeles and Long Beach. One chip, outlined, shows a ship. | The GPU embeds every chip of the harbor. The agent asks over MCP for the chips most like the example, and gets ships on other days. |
+| The data | What happens |
+|:---:|---|
+| <a href="https://nvidia.github.io/GeoNeMo/get-started/similar-chips.html"><img src="docs/_static/screenshots/similar-chips-port.jpg" width="340" alt="The harbor of Los Angeles and Long Beach on 4 October 2026, with the reference chip outlined in yellow"></a> | **1. Raw imagery.** A Sentinel-2 image: large data showing a port and many ships. One reference chip, outlined in yellow, shows a ship. |
+| <a href="https://nvidia.github.io/GeoNeMo/get-started/similar-chips.html"><img src="docs/_static/screenshots/similar-chips-port-matches.jpg" width="340" alt="The same scene with the reference chip outlined in yellow and the similar chips outlined in blue"></a> | **2. Search.** Geospatial Agents use the GeoNeMo MCP to search generated embeddings and find similar ships over multiple days. The similar chips are outlined in blue, on the scene of the first day. |
+| <a href="https://nvidia.github.io/GeoNeMo/get-started/similar-chips.html"><img src="docs/_static/screenshots/similar-chips-matches.png" width="340" alt="The reference chip and the fourteen chips most similar to it, each showing one or more ships"></a> | **3. Answer.** The reference chip and the 14 most similar chips. Every one shows a ship. |
 
 The agent records the answer as a finding in the GKB, with the chips as evidence. This is
 the tutorial, [Find ships off a port](https://nvidia.github.io/GeoNeMo/get-started/similar-chips.html), and it runs
@@ -63,7 +64,7 @@ on one NVIDIA GPU. Contains modified Copernicus Sentinel data 2026.
 |---|---|---|
 | MCP server | An agent harness such as Codex, Cursor or Claude Code calls tools | [MCP](https://nvidia.github.io/GeoNeMo/use/mcp.html) |
 | Skills | An agent needs the reviewed procedures for those tools | [Skills](https://nvidia.github.io/GeoNeMo/use/skills.html) |
-| Python client (`geonemo-client`) | You write Python; includes offline fakes | [Python client](https://nvidia.github.io/GeoNeMo/use/python-client.html) |
+| Python client (`geonemo-client`) | You write Python; includes integration test points | [Python client](https://nvidia.github.io/GeoNeMo/use/python-client.html) |
 | REST API (`/v1`) | Your client is not Python, or you want the contract directly | [REST](https://nvidia.github.io/GeoNeMo/use/rest.html) |
 
 ## Get started
@@ -72,7 +73,7 @@ Start with the tutorial, [Find ships off a port](https://nvidia.github.io/GeoNeM
 It starts from a fresh clone and holds every setup command.
 
 It needs an NVIDIA GPU with a CUDA 13 driver, Docker with the NVIDIA Container Toolkit,
-and read access to the cuGeo repository.
+and read access to the [cuGeo repository](https://github.com/NVIDIA/cuGeo).
 [Requirements](https://nvidia.github.io/GeoNeMo/get-started/requirements.html) lists what
 each step needs.
 
@@ -87,24 +88,23 @@ Then pick a guide by goal:
 
 ## How it fits together
 
-Applications and agents sit on open APIs. The Toolkit serves knowledge, tools and skills;
-packs plug in below it, and the reference agent orchestration runs beside it. The
-reference parts are a working baseline to customize or replace.
+Applications and agents connect to GeoNeMo through the Toolkit and services APIs. Packs
+(optional plugins) can be built and loaded to enhance the default GeoNeMo functionality.
 
 <img src="docs/diagrams/overview-dark.svg" width="100%" alt="GeoNeMo Toolkit overview: applications on top, the Toolkit and the agent orchestration side by side, each with its own API, and packs below the Toolkit">
 
-## Repository
+## Find your way around the repository
 
-| Folder | Holds |
+| To work on | Open |
 |---|---|
-| `core/`, `knowledge/`, `tools/` | The server (`geonemo-server`); the MCP server is in `core/mcp/` |
-| `packs/` | The optional packs: `clay`, `maritime`, `nemotron`, `sentinel` |
-| `skills/` | The skills catalog |
-| `reference/orchestration/` | The reference agent service, NeMo agent releases and agent templates |
-| `reference/application/` | The reference Agent Console and Monitoring |
-| `contracts/` | The typed client, the OpenAPI documents and the schemas |
-| `deploy/` | Compose files, images, configuration and the local development stack |
-| `docs/` | The documentation site; [build it locally](docs/contribute/docs.md) |
+| The server (`geonemo-server`) | [`core/`](core/), [`knowledge/`](knowledge/), [`tools/`](tools/); the MCP server is in [`core/mcp/`](core/mcp/) |
+| A sensor or model pack | [`packs/`](packs/): `clay`, `maritime`, `nemotron`, `sentinel` |
+| A skill | [`skills/`](skills/) |
+| Agents and how they run | [`reference/orchestration/`](reference/orchestration/) |
+| The Agent Console and Monitoring | [`reference/application/`](reference/application/) |
+| A client of the API | [`contracts/`](contracts/): the typed client, the OpenAPI documents and the schemas |
+| A deployment or the local stack | [`deploy/`](deploy/) |
+| The documentation | [`docs/`](docs/); [build it locally](docs/contribute/docs.md) |
 
 ## Contributing and security
 
