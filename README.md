@@ -12,11 +12,13 @@ the skills, knowledge, tools and agent designs to understand and act on geospati
 Compute-heavy workloads run on NVIDIA GPUs, so Geospatial Agents answer with low latency
 and work at scale.
 
-**[Documentation](https://nvidia.github.io/GeoNeMo/)** ·
-[Get started](https://nvidia.github.io/GeoNeMo/get-started/index.html) ·
-[Tutorial](https://nvidia.github.io/GeoNeMo/get-started/similar-chips.html) ·
-[Architecture](https://nvidia.github.io/GeoNeMo/architecture/index.html) ·
-[Roadmap](https://nvidia.github.io/GeoNeMo/roadmap.html)
+<p>
+  <a href="https://nvidia.github.io/GeoNeMo/"><img src="docs/_static/buttons/documentation.svg" height="36" alt="Documentation"></a>
+  <a href="https://nvidia.github.io/GeoNeMo/get-started/index.html"><img src="docs/_static/buttons/get-started.svg" height="36" alt="Get started"></a>
+  <a href="https://nvidia.github.io/GeoNeMo/get-started/similar-chips.html"><img src="docs/_static/buttons/tutorial.svg" height="36" alt="Tutorial"></a>
+  <a href="https://nvidia.github.io/GeoNeMo/architecture/index.html"><img src="docs/_static/buttons/architecture.svg" height="36" alt="Architecture"></a>
+  <a href="https://nvidia.github.io/GeoNeMo/roadmap.html"><img src="docs/_static/buttons/roadmap.svg" height="36" alt="Roadmap"></a>
+</p>
 
 <p align="center">
   <a href="https://nvidia.github.io/GeoNeMo/get-started/similar-chips.html"><img src="docs/_static/screenshots/similar-chips-port.jpg" width="41%" alt="The harbor of Los Angeles and Long Beach on 4 October 2026, with one example chip outlined"></a>
@@ -81,10 +83,7 @@ Applications and agents sit on open APIs. The Toolkit serves knowledge, tools an
 packs plug in below it, and the reference agent orchestration runs beside it. The
 reference parts are a working baseline to customize or replace.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/overview-dark.svg">
-  <img src="docs/diagrams/overview.svg" width="100%" alt="GeoNeMo Toolkit overview: applications on top, the Toolkit and the agent orchestration side by side, each with its own API, and packs below the Toolkit">
-</picture>
+<img src="docs/diagrams/overview-dark.svg" width="100%" alt="GeoNeMo Toolkit overview: applications on top, the Toolkit and the agent orchestration side by side, each with its own API, and packs below the Toolkit">
 
 ## Repository
 
