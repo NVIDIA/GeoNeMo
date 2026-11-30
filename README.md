@@ -5,48 +5,99 @@ SPDX-License-Identifier: Apache-2.0
 
 # GeoNeMo Toolkit
 
-The GeoNeMo Toolkit gives agents and applications governed access to geospatial knowledge, tools and skills through a versioned REST API and an MCP server. Optional packs add sensors and models, and a reference agent orchestration and a reference application show how to build on it.
+**Make your agent a Geospatial Agent.**
 
-| Folder | Holds |
+The GeoNeMo Toolkit turns general-purpose AI agents into Geospatial Agents. It gives them
+the skills, knowledge, tools and agent designs to understand and act on geospatial data.
+Compute-heavy workloads run on NVIDIA GPUs, so Geospatial Agents answer with low latency
+and work at scale.
+
+**[Documentation](https://nvidia.github.io/GeoNeMo/)** ·
+[Get started](https://nvidia.github.io/GeoNeMo/get-started/index.html) ·
+[Tutorial](https://nvidia.github.io/GeoNeMo/get-started/similar-chips.html) ·
+[Architecture](https://nvidia.github.io/GeoNeMo/architecture/index.html) ·
+[Roadmap](https://nvidia.github.io/GeoNeMo/roadmap.html)
+
+<p align="center">
+  <a href="https://nvidia.github.io/GeoNeMo/get-started/similar-chips.html"><img src="docs/_static/screenshots/similar-chips-port.jpg" width="41%" alt="The harbor of Los Angeles and Long Beach on 4 October 2026, with one example chip outlined"></a>
+  <a href="https://nvidia.github.io/GeoNeMo/get-started/similar-chips.html"><img src="docs/_static/screenshots/similar-chips-matches.png" width="57%" alt="The example chip and the fourteen chips most similar to it, each showing ships on other days"></a>
+</p>
+
+<p align="center">
+  <em>"This chip shows a ship. Which chips of these scenes look most like it?"</em><br>
+  <sub>Left: one example chip, outlined, in a Sentinel-2 scene of the ports of Los Angeles and Long Beach.
+  Right: the agent's answer, ships found across five days of scenes.
+  Contains modified Copernicus Sentinel data 2026.</sub>
+</p>
+
+## What your agent gets
+
+| It provides | What that is |
 |---|---|
-| `core/` | The server core: API, access, events and the MCP server (`core/mcp`) |
-| `knowledge/` | The geospatial knowledge: catalog, GKB, collection layers and retrieval |
-| `tools/` | The tool-run engine and GPU job control |
-| `packs/` | Optional packs: `clay`, `maritime`, `nemotron`, `sentinel` |
-| `skills/` | Portable skills and their catalog |
-| `reference/orchestration/` | The reference agent orchestration: `nemo`, `agent-service`, `maritime`, `templates` |
-| `reference/application/` | The reference application: `console` and `monitoring` |
-| `contracts/` | The typed client (`contracts/client`), the OpenAPI documents and the schemas |
-| `deploy/` | Compose files, images, configs and the local development stack |
-| `ci/` | Pipeline definitions and checks |
-| `docs/` | The documentation site |
+| **Skills** | Procedures that teach an agent to navigate large data corpora with complex analytical tools, loaded over MCP |
+| **Knowledge** | A catalog with spatial and temporal search, map layers, georeferenced media and retrieval over embeddings. Agents collaborate through the Geospatial Knowledge Base (GKB): each publishes findings with evidence, and others read them and are notified of changes |
+| **Tools** | GPU-accelerated tool runs as durable jobs, with admission and GPU time sharing across agents |
+| **Agent designs** | A reference agent service on NeMo Platform, example agents, agent templates and the Agent Console |
+
+Packs add sensors and models: Sentinel, Maritime (vessel detection), Clay and Nemotron.
+Every call is limited by the caller's scopes, and agents never reach the stores behind the
+API.
+
+## Connect to it
+
+| Interface | Use it when | Guide |
+|---|---|---|
+| MCP server | An agent harness such as Codex, Cursor or Claude Code calls tools | [MCP](https://nvidia.github.io/GeoNeMo/use/mcp.html) |
+| Skills | An agent needs the reviewed procedures for those tools | [Skills](https://nvidia.github.io/GeoNeMo/use/skills.html) |
+| Python client (`geonemo-client`) | You write Python; includes offline fakes | [Python client](https://nvidia.github.io/GeoNeMo/use/python-client.html) |
+| REST API (`/v1`) | Your client is not Python, or you want the contract directly | [REST](https://nvidia.github.io/GeoNeMo/use/rest.html) |
 
 ## Get started
 
 The quickest way to see the Toolkit work is the tutorial,
-[Find ships off a port](docs/get-started/similar-chips.md). On one NVIDIA GPU it takes
-five days of public Sentinel-2 scenes of a port from pixels to an agent's answer: starting
-from one example, the agent finds the image chips that show ships.
+[Find ships off a port](https://nvidia.github.io/GeoNeMo/get-started/similar-chips.html).
+On one NVIDIA GPU it takes five days of public Sentinel-2 scenes of a port from pixels to
+an agent's answer: starting from one example, the agent finds the image chips that show
+ships and records a finding. The tutorial starts from a fresh clone and holds every setup
+command.
 
-| Step | Command |
+It needs an NVIDIA GPU with a CUDA 13 driver, Docker with the NVIDIA Container Toolkit,
+and read access to the cuGeo repository.
+[Requirements](https://nvidia.github.io/GeoNeMo/get-started/requirements.html) lists what
+each step needs.
+
+Then pick a guide by goal:
+
+| Goal | Guide |
 |---|---|
-| Set up the repository | Clone, `uv sync`, prepare the release inputs |
-| Build the pipeline image | `packs/sentinel/examples/similar-chips/build-pipeline-image.sh` |
-| Download the scenes | `packs/sentinel/examples/similar-chips/fetch-scenes.py` |
-| Embed the harbor on the GPU | `packs/sentinel/examples/similar-chips/embed-scenes.sh` |
-| Serve it on the local stack | `packs/sentinel/examples/similar-chips/serve-table.sh` |
-| Ask the question over MCP | `docs/examples/similar_chips_tour.py` |
-| See the matches | `packs/sentinel/examples/similar-chips/show-matches.sh` |
+| Call the REST API, connect an MCP harness, or use the Python client | [Use the Toolkit](https://nvidia.github.io/GeoNeMo/use/index.html) |
+| Run, configure and secure the server | [Deploy](https://nvidia.github.io/GeoNeMo/deploy/index.html) |
+| Write a pack, an MCP tool family, a skill or an agent | [Extend](https://nvidia.github.io/GeoNeMo/extend/index.html) |
+| Look up a route, tool, setting or CLI command | [Reference](https://nvidia.github.io/GeoNeMo/reference/index.html) |
 
-It needs a CUDA 13 driver, Docker with the NVIDIA Container Toolkit, and read access to
-the cuGeo repository. The tutorial starts from a fresh clone and holds every setup
-command. The full path, with what each step needs, starts at
-[docs/get-started/index.md](docs/get-started/index.md).
+## How it fits together
 
-## Documentation
+Applications and agents sit on open APIs. The Toolkit serves knowledge, tools and skills;
+packs plug in below it, and the reference agent orchestration runs beside it. The
+reference parts are a working baseline to customize or replace.
 
-Build the site with `uv run --project docs sphinx-build -W --keep-going -n -b html docs docs/_build/html`
-and open `docs/_build/html/index.html`. See `docs/contribute/docs.md`.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/overview-dark.svg">
+  <img src="docs/diagrams/overview.svg" width="100%" alt="GeoNeMo Toolkit overview: applications on top, the Toolkit and the agent orchestration side by side, each with its own API, and packs below the Toolkit">
+</picture>
+
+## Repository
+
+| Folder | Holds |
+|---|---|
+| `core/`, `knowledge/`, `tools/` | The server (`geonemo-server`); the MCP server is in `core/mcp/` |
+| `packs/` | The optional packs: `clay`, `maritime`, `nemotron`, `sentinel` |
+| `skills/` | The skills catalog |
+| `reference/orchestration/` | The reference agent service, NeMo agent releases and agent templates |
+| `reference/application/` | The reference Agent Console and Monitoring |
+| `contracts/` | The typed client, the OpenAPI documents and the schemas |
+| `deploy/` | Compose files, images, configuration and the local development stack |
+| `docs/` | The documentation site; [build it locally](docs/contribute/docs.md) |
 
 ## Contributing and security
 
