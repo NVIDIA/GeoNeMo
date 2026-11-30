@@ -21,13 +21,14 @@ and work at scale.
 </p>
 
 <p align="center">
-  <a href="https://nvidia.github.io/GeoNeMo/architecture/applications.html"><img src="docs/_static/screenshots/console-overview.png" width="49%" alt="The Agent Console overview: the services the server runs, with links to status, telemetry, skills and tools, the catalog and the GKB"></a>
-  <a href="https://nvidia.github.io/GeoNeMo/use/gkb.html"><img src="docs/_static/screenshots/console-gkb-finding.png" width="49%" alt="A finding in the Agent Console's GKB view, with its evidence, limitations and properties"></a>
+  <a href="https://nvidia.github.io/GeoNeMo/use/gkb.html"><img src="docs/_static/screenshots/console-gkb-map.png" width="49%" alt="The Agent Console's GKB map: the footprints of findings over the San Francisco Bay Area, colored by the agent that produced them"></a>
+  <a href="https://nvidia.github.io/GeoNeMo/architecture/orchestration.html"><img src="docs/_static/screenshots/console-agent-definitions.png" width="49%" alt="The Agent Console's agent definitions page, listing the vessel observer, fusion analyst and report generator definitions with their skills and tools"></a>
 </p>
 
 <p align="center">
-  <sub>The Agent Console, the reference application. Left: the services agents work with.
-  Right: a finding in the Geospatial Knowledge Base, with its evidence.</sub>
+  <sub>The Agent Console, the reference application. Left: findings in the Geospatial Knowledge Base
+  over the San Francisco Bay Area, colored by the agent that produced them (sample data).
+  Right: the agent definitions that ship with the Toolkit, ready to launch.</sub>
 </p>
 
 ## What your agent gets
