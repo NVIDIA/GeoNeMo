@@ -21,15 +21,15 @@ and work at scale.
 </p>
 
 <p align="center">
-  <a href="https://nvidia.github.io/GeoNeMo/get-started/similar-chips.html"><img src="docs/_static/screenshots/similar-chips-port.jpg" width="41%" alt="The harbor of Los Angeles and Long Beach on 4 October 2026, with one example chip outlined"></a>
-  <a href="https://nvidia.github.io/GeoNeMo/get-started/similar-chips.html"><img src="docs/_static/screenshots/similar-chips-matches.png" width="57%" alt="The example chip and the fourteen chips most similar to it, each showing ships on other days"></a>
+  <a href="https://nvidia.github.io/GeoNeMo/get-started/similar-chips.html"><img src="docs/_static/screenshots/similar-chips-port.jpg" width="39%" alt="The harbor of Los Angeles and Long Beach on 4 October 2026, with one example chip outlined"></a>
+  <a href="https://nvidia.github.io/GeoNeMo/architecture/applications.html"><img src="docs/_static/screenshots/console-overview.png" width="58%" alt="The Agent Console overview: the services the server runs, with links to status, telemetry, skills and tools, the catalog and the GKB"></a>
 </p>
 
 <p align="center">
   <em>"This chip shows a ship. Which chips of these scenes look most like it?"</em><br>
-  <sub>Left: one example chip, outlined, in a Sentinel-2 scene of the ports of Los Angeles and Long Beach.
-  Right: the agent's answer, ships found across five days of scenes.
-  Contains modified Copernicus Sentinel data 2026.</sub>
+  <sub>Left: the example chip, outlined, in a Sentinel-2 scene of the ports of Los Angeles and Long Beach.
+  Contains modified Copernicus Sentinel data 2026.
+  Right: the Agent Console, the reference application for the services agents work with.</sub>
 </p>
 
 ## What your agent gets
@@ -44,6 +44,11 @@ and work at scale.
 Packs add sensors and models: Sentinel, Maritime (vessel detection), Clay and Nemotron.
 Every call is limited by the caller's scopes, and agents never reach the stores behind the
 API.
+
+<p align="center">
+  <a href="https://nvidia.github.io/GeoNeMo/use/gkb.html"><img src="docs/_static/screenshots/console-gkb-finding.png" width="80%" alt="A finding in the Agent Console's GKB view, with its evidence, limitations and properties"></a><br>
+  <sub>A finding in the GKB, with its evidence, shown in the Agent Console.</sub>
+</p>
 
 ## Connect to it
 
