@@ -21,15 +21,13 @@ and work at scale.
 </p>
 
 <p align="center">
-  <a href="https://nvidia.github.io/GeoNeMo/get-started/similar-chips.html"><img src="docs/_static/screenshots/similar-chips-port.jpg" width="39%" alt="The harbor of Los Angeles and Long Beach on 4 October 2026, with one example chip outlined"></a>
-  <a href="https://nvidia.github.io/GeoNeMo/architecture/applications.html"><img src="docs/_static/screenshots/console-overview.png" width="58%" alt="The Agent Console overview: the services the server runs, with links to status, telemetry, skills and tools, the catalog and the GKB"></a>
+  <a href="https://nvidia.github.io/GeoNeMo/architecture/applications.html"><img src="docs/_static/screenshots/console-overview.png" width="49%" alt="The Agent Console overview: the services the server runs, with links to status, telemetry, skills and tools, the catalog and the GKB"></a>
+  <a href="https://nvidia.github.io/GeoNeMo/use/gkb.html"><img src="docs/_static/screenshots/console-gkb-finding.png" width="49%" alt="A finding in the Agent Console's GKB view, with its evidence, limitations and properties"></a>
 </p>
 
 <p align="center">
-  <em>"This chip shows a ship. Which chips of these scenes look most like it?"</em><br>
-  <sub>Left: the example chip, outlined, in a Sentinel-2 scene of the ports of Los Angeles and Long Beach.
-  Contains modified Copernicus Sentinel data 2026.
-  Right: the Agent Console, the reference application for the services agents work with.</sub>
+  <sub>The Agent Console, the reference application. Left: the services agents work with.
+  Right: a finding in the Geospatial Knowledge Base, with its evidence.</sub>
 </p>
 
 ## What your agent gets
@@ -45,10 +43,18 @@ Packs add sensors and models: Sentinel, Maritime (vessel detection), Clay and Ne
 Every call is limited by the caller's scopes, and agents never reach the stores behind the
 API.
 
-<p align="center">
-  <a href="https://nvidia.github.io/GeoNeMo/use/gkb.html"><img src="docs/_static/screenshots/console-gkb-finding.png" width="80%" alt="A finding in the Agent Console's GKB view, with its evidence, limitations and properties"></a><br>
-  <sub>A finding in the GKB, with its evidence, shown in the Agent Console.</sub>
-</p>
+## From raw imagery to an answer
+
+> This chip shows a ship. Which chips of these scenes look most like it? Record the answer as a finding.
+
+| 1. Raw imagery | 2. Retrieval over embeddings |
+|:---:|:---:|
+| <a href="https://nvidia.github.io/GeoNeMo/get-started/similar-chips.html"><img src="docs/_static/screenshots/similar-chips-port.jpg" width="280" alt="The harbor of Los Angeles and Long Beach on 4 October 2026, with one example chip outlined"></a> | <a href="https://nvidia.github.io/GeoNeMo/get-started/similar-chips.html"><img src="docs/_static/screenshots/similar-chips-matches.png" width="386" alt="The example chip and the fourteen chips most similar to it, each showing ships on other days"></a> |
+| Five days of public Sentinel-2 scenes of the ports of Los Angeles and Long Beach. One chip, outlined, shows a ship. | The GPU embeds every chip of the harbor. The agent asks over MCP for the chips most like the example, and gets ships on other days. |
+
+The agent records the answer as a finding in the GKB, with the chips as evidence. This is
+the tutorial, [Find ships off a port](https://nvidia.github.io/GeoNeMo/get-started/similar-chips.html), and it runs
+on one NVIDIA GPU. Contains modified Copernicus Sentinel data 2026.
 
 ## Connect to it
 
@@ -61,12 +67,8 @@ API.
 
 ## Get started
 
-The quickest way to see the Toolkit work is the tutorial,
-[Find ships off a port](https://nvidia.github.io/GeoNeMo/get-started/similar-chips.html).
-On one NVIDIA GPU it takes five days of public Sentinel-2 scenes of a port from pixels to
-an agent's answer: starting from one example, the agent finds the image chips that show
-ships and records a finding. The tutorial starts from a fresh clone and holds every setup
-command.
+Start with the tutorial, [Find ships off a port](https://nvidia.github.io/GeoNeMo/get-started/similar-chips.html).
+It starts from a fresh clone and holds every setup command.
 
 It needs an NVIDIA GPU with a CUDA 13 driver, Docker with the NVIDIA Container Toolkit,
 and read access to the cuGeo repository.
